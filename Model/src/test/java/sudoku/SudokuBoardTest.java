@@ -2,6 +2,7 @@ package sudoku;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import sudoku.exception.SudokuValidationException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -109,18 +110,18 @@ class SudokuBoardTest {
      */
     @Test
     void testGettersWithInvalidIndex() {
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.get(-1, 0));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.get(0, -1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.get(SudokuBoard.SIZE, 0));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.get(0, SudokuBoard.SIZE));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getRow(-1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getRow(SudokuBoard.SIZE));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getColumn(-1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getColumn(SudokuBoard.SIZE));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getBox(-1, 0));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getBox(0, -1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getBox(3, 0));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.getBox(0, 3));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.get(-1, 0));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.get(0, -1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.get(SudokuBoard.SIZE, 0));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.get(0, SudokuBoard.SIZE));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getRow(-1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getRow(SudokuBoard.SIZE));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getColumn(-1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getColumn(SudokuBoard.SIZE));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getBox(-1, 0));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getBox(0, -1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getBox(3, 0));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.getBox(0, 3));
     }
 
     /**
@@ -129,12 +130,12 @@ class SudokuBoardTest {
      */
     @Test
     void testSetWithInvalidParameters() {
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(-1, 0, 1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(0, -1, 1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(SudokuBoard.SIZE, 0, 1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(0, SudokuBoard.SIZE, 1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(0, 0, -1));
-        assertThrows(IllegalArgumentException.class, () -> sudokuBoard.set(0, 0, SudokuBoard.SIZE + 1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(-1, 0, 1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(0, -1, 1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(SudokuBoard.SIZE, 0, 1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(0, SudokuBoard.SIZE, 1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(0, 0, -1));
+        assertThrows(SudokuValidationException.class, () -> sudokuBoard.set(0, 0, SudokuBoard.SIZE + 1));
     }
 
     /**

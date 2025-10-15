@@ -19,4 +19,13 @@ public class SudokuBoardDaoFactory {
     public static Dao<SudokuBoard> getFileDao(String directoryPath) {
         return new FileSudokuBoardDao(directoryPath);
     }
+
+    /**
+     * Returns a DAO for SudokuBoard that uses JDBC/H2 database for storage.
+     *
+     * @return a Dao instance for SudokuBoard backed by H2 database.
+     */
+    public static Dao<SudokuBoard> getJdbcDao() {
+        return new JdbcSudokuBoardDao();
+    }
 }

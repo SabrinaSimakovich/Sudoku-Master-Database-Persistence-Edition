@@ -1,7 +1,7 @@
 package sudoku.exception;
 
 /**
- * Exception for DAO layer errors with i18n support.
+ * Exception thrown when a data access error occurs.
  */
 public class SudokuDaoException extends SudokuException {
     public SudokuDaoException(String messageKey, Object... params) {
