@@ -1,114 +1,74 @@
 package sudoku;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-
 /**
  * Komentarz wygenerowany za pomocą Junie.
- * Immutable-size 9x9 Sudoku board with a backtracking-based generator.
- * The board's internal array is never exposed; use get(row, col) to read values.
+ * SudokuBoard is a data model for a 9x9 Sudoku grid.
+ * It allows setting and getting values and validating placements/board state.
+ * Solving is delegated to a SudokuSolver injected via the constructor
+ * (Dependency Injection), and exposed through solveGame().
  */
 public class SudokuBoard {
-    private final int[][] board;
     public static final int SIZE = 9;
+    public static final int EMPTY = 0;
     private static final int BOX_SIZE = 3;
-    private static final int EMPTY_CELL = 0;
 
+    private final int[][] board;
+    private final SudokuSolver solver;
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
-     * Creates an empty 9x9 Sudoku board.
+     * Creates an empty 9x9 board with the provided solver.
+     *
+     * @param solver the Sudoku solver to use for solving this board
      */
-    public SudokuBoard() {
+    public SudokuBoard(SudokuSolver solver) {
+        this.solver = solver;
         this.board = new int[SIZE][SIZE];
     }
 
 
+
     /**
      * Komentarz wygenerowany za pomocą Junie.
-     * Fills the board with a complete valid Sudoku solution.
-     * If the board already contains values, they are cleared before solving
-     * to ensure subsequent calls generate a fresh (randomized) solution.
+     * Delegates solving to the injected SudokuSolver implementation.
+     * Board is modified in-place.
+     *
+     * @return true if the board has been solved, false otherwise
      */
-    public void fillBoard() {
+    public boolean solveGame() {
+        return solver.solve(this);
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Clears the board (sets all cells to EMPTY).
+     */
+    public void clear() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                board[r][c] = EMPTY_CELL;
+                board[r][c] = EMPTY;
             }
         }
-        solveSudoku();
     }
 
-
-    private boolean solveSudoku() {
-        for (int row = 0; row < SIZE; row++) {
-            for (int col = 0; col < SIZE; col++) {
-                if (board[row][col] == EMPTY_CELL) {
-                    List<Integer> numbers = new ArrayList<>();
-                    for (int i = 1; i <= SIZE; i++) {
-                        numbers.add(i);
-                    }
-                    Collections.shuffle(numbers);
-
-                    for (int number : numbers) {
-                        if (isValid(row, col, number)) {
-                            board[row][col] = number;
-                            if (solveSudoku()) {
-                                return true;
-                            } else {
-                                board[row][col] = EMPTY_CELL;
-                            }
-                        }
-                    }
-                    return false;
-                }
-            }
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Sets a value at the given cell.
+     *
+     * @param row zero-based row index in range [0, SIZE)
+     * @param col zero-based column index in range [0, SIZE)
+     * @param value value to set in range [0, SIZE]; 0 denotes EMPTY
+     * @throws IllegalArgumentException if indexes or value are out of range
+     */
+    public void set(int row, int col, int value) {
+        if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+            throw new IllegalArgumentException("Invalid row or column");
         }
-        return true;
-    }
-
-
-    private boolean isInRow(int row, int number) {
-        for (int i = 0; i < SIZE; i++) {
-            if (board[row][i] == number) {
-                return true;
-            }
+        if (value < 0 || value > SIZE) {
+            throw new IllegalArgumentException("Invalid cell value");
         }
-        return false;
+        board[row][col] = value;
     }
-
-
-    private boolean isInCol(int col, int number) {
-        for (int i = 0; i < SIZE; i++) {
-            if (board[i][col] == number) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-
-    private boolean isInBox(int row, int col, int number) {
-        int boxStartRow = row - row % BOX_SIZE;
-        int boxStartCol = col - col % BOX_SIZE;
-
-        for (int i = 0; i < BOX_SIZE; i++) {
-            for (int j = 0; j < BOX_SIZE; j++) {
-                if (board[boxStartRow + i][boxStartCol + j] == number) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-
-    private boolean isValid(int row, int col, int number) {
-        return !isInRow(row, number) && !isInCol(col, number) && !isInBox(row, col, number);
-    }
-
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
@@ -124,5 +84,73 @@ public class SudokuBoard {
             return board[row][col];
         }
         throw new IllegalArgumentException("Invalid row or column");
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Checks whether placing the given number at (row, col) is valid,
+     * according to Sudoku rules (no duplicates in the same row, column, or box).
+     *
+     * @param row zero-based row index
+     * @param col zero-based column index
+     * @param number number to place (1..9)
+     * @return true if placement is valid, false otherwise
+     */
+    public boolean isValidPlacement(int row, int col, int number) {
+        return !isInRow(row, number) && !isInCol(col, number) && !isInBox(row, col, number);
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Checks whether the entire board state is valid (no conflicts for filled cells).
+     *
+     * @return true if the current board configuration is valid
+     */
+    public boolean isBoardValid() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                int val = board[r][c];
+                if (val != EMPTY) {
+                    board[r][c] = EMPTY;
+                    boolean ok = isValidPlacement(r, c, val);
+                    board[r][c] = val;
+                    if (!ok) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    private boolean isInRow(int row, int number) {
+        for (int i = 0; i < SIZE; i++) {
+            if (board[row][i] == number) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isInCol(int col, int number) {
+        for (int i = 0; i < SIZE; i++) {
+            if (board[i][col] == number) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isInBox(int row, int col, int number) {
+        int boxStartRow = row - row % BOX_SIZE;
+        int boxStartCol = col - col % BOX_SIZE;
+        for (int i = 0; i < BOX_SIZE; i++) {
+            for (int j = 0; j < BOX_SIZE; j++) {
+                if (board[boxStartRow + i][boxStartCol + j] == number) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
