@@ -10,9 +10,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class SudokuBoardTest {
 
     @Test
-    void testFillBoard_Correctness() {
-        SudokuBoard sudokuBoard = new SudokuBoard();
-        sudokuBoard.fillBoard();
+    void testSolveGame_Correctness() {
+        SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+        assertTrue(sudokuBoard.solveGame());
+
 
 
         for (int i = 0; i < SudokuBoard.SIZE; i++) {
@@ -34,12 +35,13 @@ class SudokuBoardTest {
     }
 
     @Test
-    void testFillBoard_GeneratesDifferentBoards() {
-        SudokuBoard board1 = new SudokuBoard();
-        board1.fillBoard();
+    void testSolveGame_GeneratesDifferentBoards() {
+        SudokuBoard board1 = new SudokuBoard(new BacktrackingSudokuSolver());
+        assertTrue(board1.solveGame());
 
-        SudokuBoard board2 = new SudokuBoard();
-        board2.fillBoard();
+        SudokuBoard board2 = new SudokuBoard(new BacktrackingSudokuSolver());
+        assertTrue(board2.solveGame());
+
 
         boolean areDifferent = false;
         for (int i = 0; i < SudokuBoard.SIZE; i++) {
