@@ -2,7 +2,10 @@ package sudoku;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SudokuBoardValidationTest {
 
@@ -61,6 +64,7 @@ class SudokuBoardValidationTest {
     void testSolveGameDelegatesToInjectedSolver() {
         class StubSolver implements SudokuSolver {
             boolean called;
+
             @Override
             public boolean solve(SudokuBoard b) {
                 called = true;
@@ -68,6 +72,7 @@ class SudokuBoardValidationTest {
                 return true;
             }
         }
+
         StubSolver stub = new StubSolver();
         SudokuBoard board = new SudokuBoard(stub);
         assertTrue(board.solveGame());
