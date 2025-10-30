@@ -17,8 +17,6 @@ public class BacktrackingSudokuSolver implements SudokuSolver {
      */
     @Override
     public boolean solve(SudokuBoard board) {
-
-        board.clear();
         return backtrack(board);
     }
 

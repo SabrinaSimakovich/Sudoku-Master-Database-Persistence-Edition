@@ -1,5 +1,9 @@
 package sudoku;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Komentarz wygenerowany za pomocą Junie.
  * SudokuBoard is a data model for a 9x9 Sudoku grid.
@@ -12,7 +16,7 @@ public class SudokuBoard {
     public static final int EMPTY = 0;
     private static final int BOX_SIZE = 3;
 
-    private final int[][] board;
+    private final SudokuField[][] board;
     private final SudokuSolver solver;
 
     /**
@@ -23,7 +27,12 @@ public class SudokuBoard {
      */
     public SudokuBoard(SudokuSolver solver) {
         this.solver = solver;
-        this.board = new int[SIZE][SIZE];
+        this.board = new SudokuField[SIZE][SIZE];
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                board[r][c] = new SudokuField();
+            }
+        }
     }
 
 
@@ -46,7 +55,7 @@ public class SudokuBoard {
     public void clear() {
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                board[r][c] = EMPTY;
+                board[r][c].setValue(EMPTY);
             }
         }
     }
@@ -67,7 +76,7 @@ public class SudokuBoard {
         if (value < 0 || value > SIZE) {
             throw new IllegalArgumentException("Invalid cell value");
         }
-        board[row][col] = value;
+        board[row][col].setValue(value);
     }
 
     /**
@@ -81,7 +90,7 @@ public class SudokuBoard {
      */
     public int get(int row, int col) {
         if (row >= 0 && row < SIZE && col >= 0 && col < SIZE) {
-            return board[row][col];
+            return board[row][col].getValue();
         }
         throw new IllegalArgumentException("Invalid row or column");
     }
@@ -107,16 +116,15 @@ public class SudokuBoard {
      * @return true if the current board configuration is valid
      */
     public boolean isBoardValid() {
-        for (int r = 0; r < SIZE; r++) {
-            for (int c = 0; c < SIZE; c++) {
-                int val = board[r][c];
-                if (val != EMPTY) {
-                    board[r][c] = EMPTY;
-                    boolean ok = isValidPlacement(r, c, val);
-                    board[r][c] = val;
-                    if (!ok) {
-                        return false;
-                    }
+        for (int i = 0; i < SIZE; i++) {
+            if (!getRow(i).verify() || !getColumn(i).verify()) {
+                return false;
+            }
+        }
+        for (int i = 0; i < BOX_SIZE; i++) {
+            for (int j = 0; j < BOX_SIZE; j++) {
+                if (!getBox(i, j).verify()) {
+                    return false;
                 }
             }
         }
@@ -125,7 +133,7 @@ public class SudokuBoard {
 
     private boolean isInRow(int row, int number) {
         for (int i = 0; i < SIZE; i++) {
-            if (board[row][i] == number) {
+            if (board[row][i].getValue() == number) {
                 return true;
             }
         }
@@ -134,7 +142,7 @@ public class SudokuBoard {
 
     private boolean isInCol(int col, int number) {
         for (int i = 0; i < SIZE; i++) {
-            if (board[i][col] == number) {
+            if (board[i][col].getValue() == number) {
                 return true;
             }
         }
@@ -146,11 +154,70 @@ public class SudokuBoard {
         int boxStartCol = col - col % BOX_SIZE;
         for (int i = 0; i < BOX_SIZE; i++) {
             for (int j = 0; j < BOX_SIZE; j++) {
-                if (board[boxStartRow + i][boxStartCol + j] == number) {
+                if (board[boxStartRow + i][boxStartCol + j].getValue() == number) {
                     return true;
                 }
             }
         }
         return false;
     }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Returns a view of the specified row.
+     *
+     * @param row zero-based row index in range [0, SIZE)
+     * @return a {@link SudokuRow} view for the requested row
+     * @throws IllegalArgumentException if {@code row} is out of range
+     */
+    public SudokuRow getRow(int row) {
+        if (row < 0 || row >= SIZE) {
+            throw new IllegalArgumentException("Invalid row");
+        }
+        List<SudokuField> fields = new ArrayList<>(SIZE);
+        fields.addAll(Arrays.asList(board[row]).subList(0, SIZE));
+        return new SudokuRow(fields);
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Returns a view of the specified column.
+     *
+     * @param col zero-based column index in range [0, SIZE)
+     * @return a {@link SudokuColumn} view for the requested column
+     * @throws IllegalArgumentException if {@code col} is out of range
+     */
+    public SudokuColumn getColumn(int col) {
+        if (col < 0 || col >= SIZE) {
+            throw new IllegalArgumentException("Invalid column");
+        }
+        List<SudokuField> fields = new ArrayList<>(SIZE);
+        for (int r = 0; r < SIZE; r++) {
+            fields.add(board[r][col]);
+        }
+        return new SudokuColumn(fields);
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Returns 3x3 box specified by zero-based box indices (0..2 for row and column).
+     *
+     * @param boxRow zero-based box row index in range [0, 2]
+     * @param boxCol zero-based box column index in range [0, 2]
+     * @return a {@link SudokuBox} view containing 9 fields of the requested 3x3 region
+     * @throws IllegalArgumentException if {@code boxRow} or {@code boxCol} is out of range
+     */
+    public SudokuBox getBox(int boxRow, int boxCol) {
+        if (boxRow < 0 || boxRow >= BOX_SIZE || boxCol < 0 || boxCol >= BOX_SIZE) {
+            throw new IllegalArgumentException("Invalid box indices");
+        }
+        int startRow = boxRow * BOX_SIZE;
+        int startCol = boxCol * BOX_SIZE;
+        List<SudokuField> fields = new ArrayList<>(SIZE);
+        for (int i = 0; i < BOX_SIZE; i++) {
+            fields.addAll(Arrays.asList(board[startRow + i]).subList(startCol, BOX_SIZE + startCol));
+        }
+        return new SudokuBox(fields);
+    }
+
 }
