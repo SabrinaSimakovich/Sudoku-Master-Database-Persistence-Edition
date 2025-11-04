@@ -89,11 +89,11 @@ class SudokuElementTest {
         SudokuRow row3 = new SudokuRow(fields3);
 
         // Test equals
-        assertTrue(row1.equals(row1)); // this == o
+        assertEquals(row1, row1);
         assertTrue(row1.equals(row2) && row2.equals(row1));
-        assertFalse(row1.equals(row3));
-        assertFalse(row1.equals(null));
-        assertFalse(row1.equals(new Object()));
+        assertNotEquals(row1, row3);
+        assertNotEquals(null, row1);
+        assertNotEquals(new Object(), row1);
 
         // Test hashCode
         assertEquals(row1.hashCode(), row2.hashCode());
