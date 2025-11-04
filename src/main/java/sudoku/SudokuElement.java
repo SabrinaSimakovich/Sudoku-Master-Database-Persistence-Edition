@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Komentarz wygenerowany za pomocą Junie.
  * Abstract base class for a unit of 9 Sudoku fields (row, column, or box).
  * Provides a generic verification method to check for duplicates.
  */
@@ -32,9 +31,6 @@ public abstract class SudokuElement {
             int v = f.getValue();
             if (v == 0) {
                 continue; // пустой
-            }
-            if (v < 1 || v > 9) {
-                return false; // за возможным окресом
             }
             if (!seen.add(v)) {
                 return false; // дубликат
