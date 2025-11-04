@@ -1,0 +1,102 @@
+package sudoku;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Komentarz wygenerowany za pomocą Junie.
+ * Unit tests for the {@link SudokuField} class.
+ */
+
+class SudokuFieldTest {
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests the constructors.
+     */
+    @Test
+    void testConstructor() {
+        SudokuField field = new SudokuField();
+        assertEquals(0, field.getValue());
+
+        SudokuField field2 = new SudokuField(5);
+        assertEquals(5, field2.getValue());
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests the setValue method.
+     */
+    @Test
+    void testSetValue() {
+        SudokuField field = new SudokuField();
+        field.setValue(7);
+        assertEquals(7, field.getValue());
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests that setValue throws an exception for invalid values.
+     */
+    @Test
+    void testSetValueInvalid() {
+        SudokuField field = new SudokuField();
+        assertThrows(IllegalArgumentException.class, () -> field.setValue(-1));
+        assertThrows(IllegalArgumentException.class, () -> field.setValue(10));
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests the equals and hashCode methods.
+     */
+    @Test
+    void testEqualsAndHashCode() {
+        SudokuField field1 = new SudokuField(5);
+        SudokuField field2 = new SudokuField(5);
+        SudokuField field3 = new SudokuField(7);
+
+
+        assertEquals(field1, field1);
+        assertEquals(field1, field2);
+        assertNotEquals(field1, field3);
+        assertNotEquals(null, field1);
+        assertNotEquals(new Object(), field1);
+
+
+        assertEquals(field1.hashCode(), field2.hashCode());
+        assertNotEquals(field1.hashCode(), field3.hashCode());
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests the compareTo method.
+     */
+    @Test
+    void testCompareTo() {
+        SudokuField field1 = new SudokuField(5);
+        SudokuField field2 = new SudokuField(5);
+        SudokuField field3 = new SudokuField(7);
+
+        assertEquals(0, field1.compareTo(field2));
+        assertTrue(field1.compareTo(field3) < 0);
+        assertTrue(field3.compareTo(field1) > 0);
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
+     * Tests the clone method.
+     */
+    @Test
+    void testClone() {
+        SudokuField field1 = new SudokuField(5);
+        SudokuField field2 = field1.clone();
+
+        assertEquals(field1, field2);
+        assertNotSame(field1, field2);
+    }
+}
