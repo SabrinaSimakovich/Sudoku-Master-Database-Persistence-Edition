@@ -1,8 +1,8 @@
 package sudoku;
 
-import java.util.ArrayList;
+
 import java.util.Arrays;
-import java.util.List;
+
 
 /**
  * Komentarz wygenerowany za pomocą Junie.
@@ -174,9 +174,7 @@ public class SudokuBoard {
         if (row < 0 || row >= SIZE) {
             throw new IllegalArgumentException("Invalid row");
         }
-        List<SudokuField> fields = new ArrayList<>(SIZE);
-        fields.addAll(Arrays.asList(board[row]).subList(0, SIZE));
-        return new SudokuRow(fields);
+        return new SudokuRow(Arrays.asList(board[row]));
     }
 
     /**
@@ -191,11 +189,11 @@ public class SudokuBoard {
         if (col < 0 || col >= SIZE) {
             throw new IllegalArgumentException("Invalid column");
         }
-        List<SudokuField> fields = new ArrayList<>(SIZE);
+        SudokuField[] columnFields = new SudokuField[SIZE];
         for (int r = 0; r < SIZE; r++) {
-            fields.add(board[r][col]);
+            columnFields[r] = board[r][col];
         }
-        return new SudokuColumn(fields);
+        return new SudokuColumn(Arrays.asList(columnFields));
     }
 
     /**
@@ -213,11 +211,14 @@ public class SudokuBoard {
         }
         int startRow = boxRow * BOX_SIZE;
         int startCol = boxCol * BOX_SIZE;
-        List<SudokuField> fields = new ArrayList<>(SIZE);
+        SudokuField[] boxFields = new SudokuField[SIZE];
+        int k = 0;
         for (int i = 0; i < BOX_SIZE; i++) {
-            fields.addAll(Arrays.asList(board[startRow + i]).subList(startCol, BOX_SIZE + startCol));
+            for (int j = 0; j < BOX_SIZE; j++) {
+                boxFields[k++] = board[startRow + i][startCol + j];
+            }
         }
-        return new SudokuBox(fields);
+        return new SudokuBox(Arrays.asList(boxFields));
     }
 
 }

@@ -7,6 +7,17 @@
     <version>1.0-SNAPSHOT</version>
     <name>Archetype - sudoku</name>
     <url>https://maven.apache.org</url>
+    <description>Project grupy laboratoryjnej mkw_sr_1230</description>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+            <comments>Open source library distributed under the MIT License.</comments>
+        </license>
+    </licenses>
+
     <developers>
         <developer>
             <id>258514</id>
@@ -19,8 +30,6 @@
             <email>258539@edu.p.lodz.pl</email>
         </developer>
     </developers>
-    <description>Project grupy laboratoryjnej mkw_sr_1230</description>
-
     <!-- свойства проекта -->
     <properties>
         <java.version>19</java.version>
