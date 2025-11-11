@@ -1,9 +1,14 @@
 package sudoku;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
+
 
 /**
  * Abstract base class for a unit of 9 Sudoku fields (row, column, or box).
@@ -47,11 +52,27 @@ public abstract class SudokuElement {
         if (!(o instanceof SudokuElement that)) {
             return false;
         }
-        return Objects.equals(fields, that.fields);
+        if (this.getClass() != o.getClass()) {
+            return false;
+        }
+
+        return new EqualsBuilder()
+                .append(fields, that.fields)
+                .isEquals();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fields);
+        return new HashCodeBuilder(17, 37)
+                .append(getClass())
+                .append(fields)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this, ToStringStyle.SHORT_PREFIX_STYLE)
+                .append("fields", fields)
+                .toString();
     }
 }

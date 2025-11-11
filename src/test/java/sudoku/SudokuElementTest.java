@@ -80,23 +80,51 @@ class SudokuElementTest {
      */
     @Test
     void testEqualsAndHashCode() {
-        List<SudokuField> fields1 = createFields(1, 2, 3, 4, 5, 6, 7, 8, 9);
-        List<SudokuField> fields2 = createFields(1, 2, 3, 4, 5, 6, 7, 8, 9);
-        List<SudokuField> fields3 = createFields(9, 8, 7, 6, 5, 4, 3, 2, 1);
+        final List<SudokuField> fields1 = createFields(1, 2, 3, 4, 5, 6, 7, 8, 9);
+        final List<SudokuField> fields2 = createFields(1, 2, 3, 4, 5, 6, 7, 8, 9);
+        final List<SudokuField> fields3 = createFields(9, 8, 7, 6, 5, 4, 3, 2, 1);
+        final SudokuRow row1 = new SudokuRow(fields1);
+        final SudokuRow row2 = new SudokuRow(fields2);
+        final SudokuRow row3 = new SudokuRow(fields3);
+        final SudokuColumn col1 = new SudokuColumn(fields1);
 
-        SudokuRow row1 = new SudokuRow(fields1);
-        SudokuRow row2 = new SudokuRow(fields2);
-        SudokuRow row3 = new SudokuRow(fields3);
-
-        // Test equals
+        //reflexive
         assertEquals(row1, row1);
-        assertTrue(row1.equals(row2) && row2.equals(row1));
+
+        //symmetric
+        assertEquals(row1, row2);
+        assertEquals(row2, row1);
+
+        //not equals
         assertNotEquals(row1, row3);
         assertNotEquals(null, row1);
         assertNotEquals(new Object(), row1);
 
-        // Test hashCode
+        //rozne typy
+        assertNotEquals(row1, col1);
+
+        //spojnosc HashCode
         assertEquals(row1.hashCode(), row2.hashCode());
         assertNotEquals(row1.hashCode(), row3.hashCode());
+        assertNotEquals(row1.hashCode(), col1.hashCode());
+    }
+
+    @Test
+    void testToString() {
+        final List<SudokuField> fields = createFields(1, 0, 0, 0, 0, 0, 0, 0, 2);
+        final SudokuRow row = new SudokuRow(fields);
+        final SudokuColumn col = new SudokuColumn(fields);
+        final SudokuBox box = new SudokuBox(fields);
+
+        final String rowStr = row.toString();
+        assertTrue(rowStr.contains("SudokuRow"));
+        assertTrue(rowStr.contains("value=1"));
+        assertTrue(rowStr.contains("value=2"));
+
+        final String colStr = col.toString();
+        assertTrue(colStr.contains("SudokuColumn"));
+
+        final String boxStr = box.toString();
+        assertTrue(boxStr.contains("SudokuBox"));
     }
 }

@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -163,7 +165,6 @@ class SudokuBoardTest {
     @Test
     void testIsBoardValid() {
         assertTrue(sudokuBoard.isBoardValid()); // Empty board is valid
-
         // Invalid row
         sudokuBoard.set(0, 0, 5);
         sudokuBoard.set(0, 8, 5);
@@ -207,4 +208,38 @@ class SudokuBoardTest {
         SudokuSolver solver = new BacktrackingSudokuSolver();
         assertFalse(solver.solve(sudokuBoard));
     }
+
+    @Test
+    void testEqualsAndHashCodeConsistency() {
+        SudokuSolver solver = new BacktrackingSudokuSolver();
+        SudokuBoard board1 = new SudokuBoard(solver);
+        SudokuBoard board2 = new SudokuBoard(solver);
+
+        assertEquals(board1, board2);
+        assertEquals(board1.hashCode(), board2.hashCode());
+
+        board1.set(0, 0, 5);
+        assertNotEquals(board1, board2);
+        assertNotEquals(board1.hashCode(), board2.hashCode());
+
+        board2.set(0, 0, 5);
+        assertEquals(board1, board2);
+        assertEquals(board1.hashCode(), board2.hashCode());
+
+        assertEquals(board1, board1);
+        assertNotEquals(null, board1);
+        assertNotEquals(new Object(), board1);
+    }
+
+    @Test
+    void testToString() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        board.set(1, 1, 9);
+
+        String str = board.toString();
+        assertNotNull(str);
+        assertTrue(str.contains("SudokuBoard"));
+        assertTrue(str.contains("value=9"));
+    }
 }
+

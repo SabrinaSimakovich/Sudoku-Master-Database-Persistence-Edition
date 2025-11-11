@@ -10,4 +10,6 @@ public class SudokuRow extends SudokuElement {
     public SudokuRow(List<SudokuField> fields) {
         super(fields);
     }
+
+
 }

@@ -56,19 +56,33 @@ class SudokuFieldTest {
      */
     @Test
     void testEqualsAndHashCode() {
-        SudokuField field1 = new SudokuField(5);
-        SudokuField field2 = new SudokuField(5);
-        SudokuField field3 = new SudokuField(7);
+        final SudokuField field1 = new SudokuField(5);
+        final SudokuField field2 = new SudokuField(5);
+        final SudokuField field3 = new SudokuField(7);
+        final SudokuField field4 = new SudokuField(5);
 
 
+        //reflexive
         assertEquals(field1, field1);
+
+        //symmetric
         assertEquals(field1, field2);
+        assertEquals(field2, field1);
+
+        //transitive
+        assertEquals(field1, field2);
+        assertEquals(field2, field4);
+        assertEquals(field1, field4);
+
+        //not equals
         assertNotEquals(field1, field3);
+        assertNotEquals(field3, field1);
         assertNotEquals(null, field1);
         assertNotEquals(new Object(), field1);
 
-
+        //spojnosc HashCode
         assertEquals(field1.hashCode(), field2.hashCode());
+        assertEquals(field1.hashCode(), field4.hashCode());
         assertNotEquals(field1.hashCode(), field3.hashCode());
     }
 
@@ -78,9 +92,9 @@ class SudokuFieldTest {
      */
     @Test
     void testCompareTo() {
-        SudokuField field1 = new SudokuField(5);
-        SudokuField field2 = new SudokuField(5);
-        SudokuField field3 = new SudokuField(7);
+        final SudokuField field1 = new SudokuField(5);
+        final SudokuField field2 = new SudokuField(5);
+        final SudokuField field3 = new SudokuField(7);
 
         assertEquals(0, field1.compareTo(field2));
         assertTrue(field1.compareTo(field3) < 0);
@@ -93,10 +107,19 @@ class SudokuFieldTest {
      */
     @Test
     void testClone() {
-        SudokuField field1 = new SudokuField(5);
-        SudokuField field2 = field1.clone();
+        final SudokuField field1 = new SudokuField(5);
+        final SudokuField field2 = field1.clone();
 
         assertEquals(field1, field2);
         assertNotSame(field1, field2);
+    }
+
+    @Test
+    void testToString() {
+        final SudokuField field = new SudokuField(9);
+        final String str = field.toString();
+
+        assertTrue(str.contains("SudokuField"));
+        assertTrue(str.contains("value=9"));
     }
 }
