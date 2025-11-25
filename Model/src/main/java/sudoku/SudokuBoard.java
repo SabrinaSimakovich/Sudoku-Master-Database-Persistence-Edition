@@ -5,6 +5,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import java.io.Serializable;
 import java.util.Arrays;
 
 
@@ -15,13 +16,13 @@ import java.util.Arrays;
  * Solving is delegated to a SudokuSolver injected via the constructor
  * (Dependency Injection), and exposed through solveGame().
  */
-public class SudokuBoard {
+public class SudokuBoard implements Serializable {
     public static final int SIZE = 9;
     public static final int EMPTY = 0;
     private static final int BOX_SIZE = 3;
 
     private final SudokuField[][] board;
-    private final SudokuSolver solver;
+    private final transient SudokuSolver solver;
 
     /**
      * Komentarz wygenerowany za pomocą Junie.

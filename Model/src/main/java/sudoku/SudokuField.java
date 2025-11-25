@@ -6,13 +6,15 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import java.io.Serializable;
+
 /**
  * Komentarz wygenerowany za pomocą Junie.
  * Represents a single field on the Sudoku board.
  * It holds a value from 0 to 9, where 0 means the field is empty.
  * The class ensures that the value is always within the valid range.
  */
-public class SudokuField implements Comparable<SudokuField>, Cloneable {
+public class SudokuField implements Comparable<SudokuField>, Cloneable, Serializable {
     public static final int MIN_VALUE = 0;
     public static final int MAX_VALUE = 9;
 
