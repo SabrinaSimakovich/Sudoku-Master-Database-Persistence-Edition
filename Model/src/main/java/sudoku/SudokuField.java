@@ -1,12 +1,12 @@
 package sudoku;
 
-
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * Komentarz wygenerowany za pomocą Junie.
@@ -41,6 +41,7 @@ public class SudokuField implements Comparable<SudokuField>, Cloneable, Serializ
 
     @Override
     public int compareTo(SudokuField other) {
+        Objects.requireNonNull(other);
         return Integer.compare(this.value, other.value);
     }
 

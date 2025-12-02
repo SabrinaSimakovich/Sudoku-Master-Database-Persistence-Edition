@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -241,5 +242,27 @@ class SudokuBoardTest {
         assertTrue(str.contains("SudokuBoard"));
         assertTrue(str.contains("value=9"));
     }
-}
 
+    @Test
+    void testClone() {
+        sudokuBoard.set(0, 0, 5);
+        sudokuBoard.set(3, 4, 8);
+
+        SudokuBoard clonedBoard = sudokuBoard.clone();
+
+        // different objects
+        assertNotSame(sudokuBoard, clonedBoard);
+
+        // equality
+        assertEquals(sudokuBoard, clonedBoard);
+
+        // deep copy
+        clonedBoard.set(0, 0, 9);
+        assertNotEquals(sudokuBoard.get(0, 0), clonedBoard.get(0, 0));
+        assertEquals(5, sudokuBoard.get(0, 0));
+
+        sudokuBoard.set(3, 4, 1);
+        assertNotEquals(sudokuBoard.get(3, 4), clonedBoard.get(3, 4));
+        assertEquals(8, clonedBoard.get(3, 4));
+    }
+}

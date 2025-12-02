@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -126,5 +127,19 @@ class SudokuElementTest {
 
         final String boxStr = box.toString();
         assertTrue(boxStr.contains("SudokuBox"));
+    }
+
+    @Test
+    void testClone() {
+        List<SudokuField> fields = createFields(1, 2, 3, 4, 5, 6, 7, 8, 9);
+        SudokuRow original = new SudokuRow(fields);
+        SudokuRow clone = original.clone();
+
+        assertNotSame(original, clone);
+        assertEquals(original, clone);
+
+        // deep copy
+        clone.fields.get(0).setValue(9);
+        assertNotEquals(original, clone);
     }
 }

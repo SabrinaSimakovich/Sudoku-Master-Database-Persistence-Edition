@@ -8,15 +8,11 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import java.io.Serializable;
 import java.util.Arrays;
 
-
 /**
  * Komentarz wygenerowany za pomocą Junie.
- * SudokuBoard is a data model for a 9x9 Sudoku grid.
- * It allows setting and getting values and validating placements/board state.
- * Solving is delegated to a SudokuSolver injected via the constructor
- * (Dependency Injection), and exposed through solveGame().
+ * Represents the 9x9 Sudoku game board.
  */
-public class SudokuBoard implements Serializable {
+public class SudokuBoard implements Serializable, Cloneable {
     public static final int SIZE = 9;
     public static final int EMPTY = 0;
     private static final int BOX_SIZE = 3;
@@ -40,12 +36,9 @@ public class SudokuBoard implements Serializable {
         }
     }
 
-
-
     /**
      * Komentarz wygenerowany za pomocą Junie.
      * Delegates solving to the injected SudokuSolver implementation.
-     * Board is modified in-place.
      *
      * @return true if the board has been solved, false otherwise
      */
@@ -102,11 +95,10 @@ public class SudokuBoard implements Serializable {
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
-     * Checks whether placing the given number at (row, col) is valid,
-     * according to Sudoku rules (no duplicates in the same row, column, or box).
+     * Checks whether placing the given number at (row, col) is valid.
      *
-     * @param row zero-based row index
-     * @param col zero-based column index
+     * @param row    zero-based row index
+     * @param col    zero-based column index
      * @param number number to place (1..9)
      * @return true if placement is valid, false otherwise
      */
@@ -116,7 +108,7 @@ public class SudokuBoard implements Serializable {
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
-     * Checks whether the entire board state is valid (no conflicts for filled cells).
+     * Checks whether the entire board state is valid.
      *
      * @return true if the current board configuration is valid
      */
@@ -253,5 +245,20 @@ public class SudokuBoard implements Serializable {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
                 .append("board", board)
                 .toString();
+    }
+
+    @Override
+    public SudokuBoard clone() {
+        try {
+            SudokuBoard clonedBoard = (SudokuBoard) super.clone();
+            for (int i = 0; i < SIZE; i++) {
+                for (int j = 0; j < SIZE; j++) {
+                    clonedBoard.board[i][j] = this.board[i][j].clone();
+                }
+            }
+            return clonedBoard;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 }

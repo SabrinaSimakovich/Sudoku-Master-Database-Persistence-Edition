@@ -12,7 +12,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Komentarz wygenerowany za pomocą Junie.
  * Unit tests for the {@link SudokuField} class.
  */
-
 class SudokuFieldTest {
 
     /**
@@ -103,6 +102,15 @@ class SudokuFieldTest {
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
+     * Tests that compareTo throws an exception for a null argument.
+     */
+    @Test
+    void testCompareToNull() {
+        final SudokuField field = new SudokuField(5);
+        assertThrows(NullPointerException.class, () -> field.compareTo(null));
+    }
+
+    /**
      * Tests the clone method.
      */
     @Test
