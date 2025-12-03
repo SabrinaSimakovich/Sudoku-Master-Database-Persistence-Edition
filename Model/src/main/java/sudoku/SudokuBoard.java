@@ -38,6 +38,21 @@ public class SudokuBoard implements Serializable, Cloneable {
 
     /**
      * Komentarz wygenerowany za pomocą Junie.
+     * Private copy constructor for deep cloning.
+     * @param source The SudokuBoard to copy.
+     */
+    private SudokuBoard(SudokuBoard source) {
+        this.solver = source.solver; // Solver is transient and shared, which is fine.
+        this.board = new SudokuField[SIZE][SIZE];
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                this.board[i][j] = source.board[i][j].clone();
+            }
+        }
+    }
+
+    /**
+     * Komentarz wygenerowany za pomocą Junie.
      * Delegates solving to the injected SudokuSolver implementation.
      *
      * @return true if the board has been solved, false otherwise
@@ -47,7 +62,6 @@ public class SudokuBoard implements Serializable, Cloneable {
     }
 
     /**
-     * Komentarz wygenerowany za pomocą Junie.
      * Clears the board (sets all cells to EMPTY).
      */
     public void clear() {
@@ -62,9 +76,9 @@ public class SudokuBoard implements Serializable, Cloneable {
      * Komentarz wygenerowany za pomocą Junie.
      * Sets a value at the given cell.
      *
-     * @param row zero-based row index in range [0, SIZE)
-     * @param col zero-based column index in range [0, SIZE)
-     * @param value value to set in range [0, SIZE]; 0 denotes EMPTY
+     * @param row   zero-based row index
+     * @param col   zero-based column index
+     * @param value value to set
      * @throws IllegalArgumentException if indexes or value are out of range
      */
     public void set(int row, int col, int value) {
@@ -81,9 +95,9 @@ public class SudokuBoard implements Serializable, Cloneable {
      * Komentarz wygenerowany za pomocą Junie.
      * Returns the value stored at the given coordinates.
      *
-     * @param row zero-based row index in range [0, SIZE)
-     * @param col zero-based column index in range [0, SIZE)
-     * @return value at (row, col); 0 represents an empty cell
+     * @param row zero-based row index
+     * @param col zero-based column index
+     * @return value at (row, col)
      * @throws IllegalArgumentException if row or col is out of bounds
      */
     public int get(int row, int col) {
@@ -159,14 +173,6 @@ public class SudokuBoard implements Serializable, Cloneable {
         return false;
     }
 
-    /**
-     * Komentarz wygenerowany za pomocą Junie.
-     * Returns a view of the specified row.
-     *
-     * @param row zero-based row index in range [0, SIZE)
-     * @return a {@link SudokuRow} view for the requested row
-     * @throws IllegalArgumentException if {@code row} is out of range
-     */
     public SudokuRow getRow(int row) {
         if (row < 0 || row >= SIZE) {
             throw new IllegalArgumentException("Invalid row");
@@ -174,14 +180,6 @@ public class SudokuBoard implements Serializable, Cloneable {
         return new SudokuRow(Arrays.asList(board[row]));
     }
 
-    /**
-     * Komentarz wygenerowany za pomocą Junie.
-     * Returns a view of the specified column.
-     *
-     * @param col zero-based column index in range [0, SIZE)
-     * @return a {@link SudokuColumn} view for the requested column
-     * @throws IllegalArgumentException if {@code col} is out of range
-     */
     public SudokuColumn getColumn(int col) {
         if (col < 0 || col >= SIZE) {
             throw new IllegalArgumentException("Invalid column");
@@ -193,15 +191,6 @@ public class SudokuBoard implements Serializable, Cloneable {
         return new SudokuColumn(Arrays.asList(columnFields));
     }
 
-    /**
-     * Komentarz wygenerowany za pomocą Junie.
-     * Returns 3x3 box specified by zero-based box indices (0..2 for row and column).
-     *
-     * @param boxRow zero-based box row index in range [0, 2]
-     * @param boxCol zero-based box column index in range [0, 2]
-     * @return a {@link SudokuBox} view containing 9 fields of the requested 3x3 region
-     * @throws IllegalArgumentException if {@code boxRow} or {@code boxCol} is out of range
-     */
     public SudokuBox getBox(int boxRow, int boxCol) {
         if (boxRow < 0 || boxRow >= BOX_SIZE || boxCol < 0 || boxCol >= BOX_SIZE) {
             throw new IllegalArgumentException("Invalid box indices");
@@ -223,11 +212,9 @@ public class SudokuBoard implements Serializable, Cloneable {
         if (this == o) {
             return true;
         }
-
         if (!(o instanceof SudokuBoard that)) {
             return false;
         }
-
         return new EqualsBuilder()
                 .append(board, that.board)
                 .isEquals();
@@ -249,16 +236,6 @@ public class SudokuBoard implements Serializable, Cloneable {
 
     @Override
     public SudokuBoard clone() {
-        try {
-            SudokuBoard clonedBoard = (SudokuBoard) super.clone();
-            for (int i = 0; i < SIZE; i++) {
-                for (int j = 0; j < SIZE; j++) {
-                    clonedBoard.board[i][j] = this.board[i][j].clone();
-                }
-            }
-            return clonedBoard;
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError(e);
-        }
+        return new SudokuBoard(this);
     }
 }

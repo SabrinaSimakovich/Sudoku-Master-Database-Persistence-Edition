@@ -25,7 +25,7 @@ public enum Difficulty {
      * @param board The Sudoku board to prepare.
      */
     public void prepare(SudokuBoard board) {
-        board.solveGame(); // First, get a fully solved board
+        board.solveGame();
 
         List<Integer> indices = new ArrayList<>();
         for (int i = 0; i < SudokuBoard.SIZE * SudokuBoard.SIZE; i++) {
