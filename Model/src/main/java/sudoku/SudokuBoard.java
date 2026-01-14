@@ -4,6 +4,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import sudoku.exception.SudokuValidationException;
 
 import java.io.Serializable;
 import java.util.Arrays;
@@ -13,6 +16,7 @@ import java.util.Arrays;
  * Represents the 9x9 Sudoku game board.
  */
 public class SudokuBoard implements Serializable, Cloneable {
+    private static final Logger log = LoggerFactory.getLogger(SudokuBoard.class);
     public static final int SIZE = 9;
     public static final int EMPTY = 0;
     private static final int BOX_SIZE = 3;
@@ -42,7 +46,7 @@ public class SudokuBoard implements Serializable, Cloneable {
      * @param source The SudokuBoard to copy.
      */
     private SudokuBoard(SudokuBoard source) {
-        this.solver = source.solver; // Solver is transient and shared, which is fine.
+        this.solver = source.solver;
         this.board = new SudokuField[SIZE][SIZE];
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
@@ -79,14 +83,16 @@ public class SudokuBoard implements Serializable, Cloneable {
      * @param row   zero-based row index
      * @param col   zero-based column index
      * @param value value to set
-     * @throws IllegalArgumentException if indexes or value are out of range
+     * @throws SudokuValidationException if indexes or value are out of range
      */
     public void set(int row, int col, int value) {
         if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
-            throw new IllegalArgumentException("Invalid row or column");
+            log.error("Invalid board coordinates: row={}, col={}", row, col);
+            throw new SudokuValidationException("board.invalid.index", row, col);
         }
         if (value < 0 || value > SIZE) {
-            throw new IllegalArgumentException("Invalid cell value");
+            log.error("Invalid cell value: {}", value);
+            throw new SudokuValidationException("board.invalid.value", value);
         }
         board[row][col].setValue(value);
     }
@@ -98,13 +104,14 @@ public class SudokuBoard implements Serializable, Cloneable {
      * @param row zero-based row index
      * @param col zero-based column index
      * @return value at (row, col)
-     * @throws IllegalArgumentException if row or col is out of bounds
+     * @throws SudokuValidationException if row or col is out of bounds
      */
     public int get(int row, int col) {
         if (row >= 0 && row < SIZE && col >= 0 && col < SIZE) {
             return board[row][col].getValue();
         }
-        throw new IllegalArgumentException("Invalid row or column");
+        log.error("Invalid board coordinates: row={}, col={}", row, col);
+        throw new SudokuValidationException("board.invalid.index", row, col);
     }
 
     /**
@@ -175,14 +182,16 @@ public class SudokuBoard implements Serializable, Cloneable {
 
     public SudokuRow getRow(int row) {
         if (row < 0 || row >= SIZE) {
-            throw new IllegalArgumentException("Invalid row");
+            log.error("Invalid row requested: {}", row);
+            throw new SudokuValidationException("board.invalid.row", row);
         }
         return new SudokuRow(Arrays.asList(board[row]));
     }
 
     public SudokuColumn getColumn(int col) {
         if (col < 0 || col >= SIZE) {
-            throw new IllegalArgumentException("Invalid column");
+            log.error("Invalid column requested: {}", col);
+            throw new SudokuValidationException("board.invalid.col", col);
         }
         SudokuField[] columnFields = new SudokuField[SIZE];
         for (int r = 0; r < SIZE; r++) {
@@ -193,7 +202,8 @@ public class SudokuBoard implements Serializable, Cloneable {
 
     public SudokuBox getBox(int boxRow, int boxCol) {
         if (boxRow < 0 || boxRow >= BOX_SIZE || boxCol < 0 || boxCol >= BOX_SIZE) {
-            throw new IllegalArgumentException("Invalid box indices");
+            log.error("Invalid box indices requested: boxRow={}, boxCol={}", boxRow, boxCol);
+            throw new SudokuValidationException("board.invalid.box", boxRow, boxCol);
         }
         int startRow = boxRow * BOX_SIZE;
         int startCol = boxCol * BOX_SIZE;

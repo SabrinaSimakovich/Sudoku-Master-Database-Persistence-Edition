@@ -4,6 +4,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import sudoku.exception.SudokuValidationException;
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -15,6 +18,7 @@ import java.util.Objects;
  * The class ensures that the value is always within the valid range.
  */
 public class SudokuField implements Comparable<SudokuField>, Cloneable, Serializable {
+    private static final Logger log = LoggerFactory.getLogger(SudokuField.class);
     public static final int MIN_VALUE = 0;
     public static final int MAX_VALUE = 9;
 
@@ -34,7 +38,8 @@ public class SudokuField implements Comparable<SudokuField>, Cloneable, Serializ
 
     public void setValue(int newValue) {
         if (newValue < MIN_VALUE || newValue > MAX_VALUE) {
-            throw new IllegalArgumentException("SudokuField value must be in range 0..9");
+            log.error("Invalid value provided to SudokuField: {}", newValue);
+            throw new SudokuValidationException("field.invalid.value", newValue);
         }
         this.value = newValue;
     }

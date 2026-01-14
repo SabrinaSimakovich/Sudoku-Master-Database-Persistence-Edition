@@ -12,17 +12,14 @@
 
     <artifactId>View</artifactId>
     <packaging>jar</packaging>
-
     <name>View</name>
 
     <dependencies>
-
         <dependency>
             <groupId>pl.comp</groupId>
             <artifactId>Model</artifactId>
             <version>${project.version}</version>
         </dependency>
-
 
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -33,6 +30,17 @@
             <artifactId>javafx-fxml</artifactId>
         </dependency>
 
+        <!-- SLF4J API + Logback for logging in the View module -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.12</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.4.14</version>
+        </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>

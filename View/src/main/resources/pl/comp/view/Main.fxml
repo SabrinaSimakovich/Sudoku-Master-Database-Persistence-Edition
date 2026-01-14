@@ -12,10 +12,10 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <Label text="Welcome to Sudoku!"/>
-    <Label text="Select difficulty:"/>
+    <Label text="%main.welcome"/>
+    <Label text="%main.selectDifficulty"/>
 
     <ComboBox fx:id="difficultyComboBox"/>
 
-    <Button text="Start Game" onAction="#startGame"/>
+    <Button text="%main.start" onAction="#startGame"/>
 </VBox>

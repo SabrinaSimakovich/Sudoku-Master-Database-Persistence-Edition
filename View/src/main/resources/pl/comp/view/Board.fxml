@@ -1,10 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
 
-<GridPane fx:id="boardGrid" hgap="5" prefHeight="220.0" prefWidth="220.0" vgap="5" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.comp.view.BoardController">
-    <padding>
-        <Insets bottom="10" left="10" right="10" top="10" />
-    </padding>
-</GridPane>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pl.comp.view.BoardController">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu text="%menu.file">
+                    <items>
+                        <MenuItem text="%menu.file.open" onAction="#onOpen" />
+                        <MenuItem text="%menu.file.save" onAction="#onSave" />
+                    </items>
+                </Menu>
+                <Menu text="%menu.language">
+                    <items>
+                        <MenuItem text="Polski" onAction="#switchToPolish" />
+                        <MenuItem text="English" onAction="#switchToEnglish" />
+                    </items>
+                </Menu>
+                <Menu text="%menu.help">
+                    <items>
+                        <MenuItem text="%menu.help.about" onAction="#onAbout" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <GridPane fx:id="boardGrid" alignment="CENTER" gridLinesVisible="true" hgap="5" vgap="5">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+        </GridPane>
+    </center>
+</BorderPane>

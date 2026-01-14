@@ -1,0 +1,85 @@
+# Third-Party Licenses
+
+This project is licensed under the MIT License (see LICENSE file).
+
+It also uses the following third‑party libraries:
+
+---
+
+## JavaFX (OpenJFX)
+
+- Name: JavaFX (OpenJFX)
+- Modules: javafx-base, javafx-controls, javafx-graphics, javafx-fxml
+- Website: https://openjfx.io
+- License: GNU General Public License, version 2, with the Classpath Exception (GPLv2 + CE)
+  See: https://openjdk.org/legal/gplv2+ce.html
+
+---
+
+## Apache Commons Lang
+
+- Name: Apache Commons Lang
+- Artifact: org.apache.commons:commons-lang3
+- Website: https://commons.apache.org/proper/commons-lang/
+- License: Apache License, Version 2.0
+  See: https://www.apache.org/licenses/LICENSE-2.0.txt
+
+---
+
+## JetBrains Annotations
+
+- Name: JetBrains Java Annotations
+- Artifact: org.jetbrains:annotations
+- Website: https://github.com/JetBrains/java-annotations
+- License: Apache License, Version 2.0
+  See: https://www.apache.org/licenses/LICENSE-2.0.txt
+
+---
+
+## JUnit Jupiter
+
+- Name: JUnit Jupiter
+- Artifacts: org.junit.jupiter:junit-jupiter-api, org.junit.jupiter:junit-jupiter-engine
+- Website: https://junit.org/junit5/
+- License: Eclipse Public License 2.0 (test scope only)
+  See: https://www.eclipse.org/legal/epl-v20.html
+
+---
+
+## JUnit Platform Commons
+
+- Name: JUnit Platform Commons
+- Artifact: org.junit.platform:junit-platform-commons
+- Website: https://junit.org/junit5/
+- License: Eclipse Public License 2.0 (test scope only)
+  See: https://www.eclipse.org/legal/epl-v20.html
+
+---
+
+## JSpecify
+
+- Name: JSpecify
+- Artifact: org.jspecify:jspecify
+- Website: https://jspecify.org/
+- License: Apache License, Version 2.0 (test scope only)
+  See: http://www.apache.org/licenses/LICENSE-2.0.txt
+
+---
+
+## API Guardian
+
+- Name: API Guardian
+- Artifact: org.apiguardian:apiguardian-api
+- Website: https://github.com/apiguardian-team/apiguardian
+- License: Apache License, Version 2.0 (test scope only)
+  See: http://www.apache.org/licenses/LICENSE-2.0.txt
+
+---
+
+## OpenTest4J
+
+- Name: OpenTest4J
+- Artifact: org.opentest4j:opentest4j
+- Website: https://github.com/ota4j-team/opentest4j
+- License: Apache License, Version 2.0 (test scope only)
+  See: https://www.apache.org/licenses/LICENSE-2.0.txt

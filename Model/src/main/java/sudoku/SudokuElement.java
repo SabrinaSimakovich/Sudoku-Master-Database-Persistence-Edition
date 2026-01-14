@@ -4,6 +4,9 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import sudoku.exception.SudokuValidationException;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -16,11 +19,13 @@ import java.util.Set;
  * Provides a generic verification method to check for duplicates.
  */
 public abstract class SudokuElement {
+    private static final Logger log = LoggerFactory.getLogger(SudokuElement.class);
     protected final List<SudokuField> fields;
 
     protected SudokuElement(List<SudokuField> fields) {
         if (fields == null || fields.size() != 9) {
-            throw new IllegalArgumentException("SudokuElement requires exactly 9 fields");
+            log.error("SudokuElement initialization failed: fields list is null or size is not 9");
+            throw new SudokuValidationException("element.invalid.fields");
         }
         this.fields = List.copyOf(fields);
     }

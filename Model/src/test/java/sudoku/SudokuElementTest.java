@@ -1,6 +1,7 @@
 package sudoku;
 
 import org.junit.jupiter.api.Test;
+import sudoku.exception.SudokuValidationException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +41,8 @@ class SudokuElementTest {
      */
     @Test
     void testConstructorWithInvalidFields() {
-        assertThrows(IllegalArgumentException.class, () -> new SudokuRow(null));
-        assertThrows(IllegalArgumentException.class, () -> new SudokuRow(new ArrayList<>()));
+        assertThrows(SudokuValidationException.class, () -> new SudokuRow(null));
+        assertThrows(SudokuValidationException.class, () -> new SudokuRow(new ArrayList<>()));
     }
 
     /**
@@ -72,7 +73,7 @@ class SudokuElementTest {
      */
     @Test
     void testVerifyWithInvalidFields() {
-        assertThrows(IllegalArgumentException.class, () -> createFields(1, 2, 3, 4, 5, 6, 7, 8, 10));
+        assertThrows(SudokuValidationException.class, () -> createFields(1, 2, 3, 4, 5, 6, 7, 8, 10));
     }
 
     /**
@@ -89,7 +90,7 @@ class SudokuElementTest {
         final SudokuRow row3 = new SudokuRow(fields3);
         final SudokuColumn col1 = new SudokuColumn(fields1);
 
-        //reflexive
+
         assertEquals(row1, row1);
 
         //symmetric
@@ -138,7 +139,6 @@ class SudokuElementTest {
         assertNotSame(original, clone);
         assertEquals(original, clone);
 
-        // deep copy
         clone.fields.get(0).setValue(9);
         assertNotEquals(original, clone);
     }

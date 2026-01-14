@@ -1,6 +1,7 @@
 package sudoku;
 
 import org.junit.jupiter.api.Test;
+import sudoku.exception.SudokuValidationException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -45,8 +46,8 @@ class SudokuFieldTest {
     @Test
     void testSetValueInvalid() {
         SudokuField field = new SudokuField();
-        assertThrows(IllegalArgumentException.class, () -> field.setValue(-1));
-        assertThrows(IllegalArgumentException.class, () -> field.setValue(10));
+        assertThrows(SudokuValidationException.class, () -> field.setValue(-1));
+        assertThrows(SudokuValidationException.class, () -> field.setValue(10));
     }
 
     /**

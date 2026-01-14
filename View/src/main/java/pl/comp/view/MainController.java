@@ -6,12 +6,18 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import pl.comp.view.exception.SudokuUiException;
+import pl.comp.view.i18n.ResourceManager;
 import sudoku.BacktrackingSudokuSolver;
 import sudoku.SudokuBoard;
 
 import java.io.IOException;
+import java.util.ResourceBundle;
 
 public class MainController {
+    private static final Logger log = LoggerFactory.getLogger(MainController.class);
 
     @FXML
     private ComboBox<Difficulty> difficultyComboBox;
@@ -33,22 +39,22 @@ public class MainController {
         selectedDifficulty.prepare(board);
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Board.fxml"));
+            ResourceBundle bundle = ResourceManager.get().ui();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/pl/comp/view/Board.fxml"), bundle);
             Parent root = loader.load();
 
             BoardController boardController = loader.getController();
             boardController.setBoard(board);
 
             Stage stage = new Stage();
-            stage.setTitle("Sudoku Game");
+            stage.setTitle(bundle.getString("title.board"));
             stage.setScene(new Scene(root));
             stage.show();
+            log.info("Game started with difficulty: {}", selectedDifficulty);
 
         } catch (IOException e) {
-            e.printStackTrace();
-
-
-
+            log.error("Failed to start game", e);
+            throw new SudokuUiException(e, "error.unexpected");
         }
     }
 }
